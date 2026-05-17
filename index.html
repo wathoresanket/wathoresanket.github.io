@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sanket Wathore – Postgraduate Student & Aspiring Data Scientist" />
+  <title>Sanket Wathore</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Particles.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --blue-deep: #2d1b8c;
+      --blue-mid: #4c3bc4;
+      --blue-light: #7b6ee3;
+      --violet: #8b5cf6;
+      --violet-soft: #a78bfa;
+      --accent: #6d28d9;
+      --bg: #f8f7ff;
+      --surface: #ffffff;
+      --text: #1e1b3a;
+      --muted: #6b7280;
+      --border: #e5e1ff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ─── HERO ─── */
+    #particles-js {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f0a2e 0%, #1a1060 35%, #2d1b8c 65%, #5b21b6 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #particles-js canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      max-width: 800px;
+    }
+
+    .hero-greeting {
+      font-size: clamp(0.85rem, 1.5vw, 1rem);
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(167, 139, 250, 0.9);
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-name {
+      font-size: clamp(3.5rem, 8vw, 6.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: #ffffff;
+      letter-spacing: -0.04em;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.4s forwards;
+      margin: 0.5rem 0;
+    }
+
+    .hero-role {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.95);
+      letter-spacing: 0.02em;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.6s forwards;
+    }
+
+    .hero-affiliations {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      align-items: center;
+      margin-top: 1.8rem;
+    }
+
+    .hero-affiliation {
+      display: inline-block;
+      font-size: clamp(0.85rem, 1.3vw, 0.95rem);
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+      padding: 0.4rem 1.4rem;
+      border-radius: 2rem;
+      letter-spacing: 0.05em;
+      font-weight: 500;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s forwards;
+    }
+
+
+
+    .hero-icons {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 1.1s forwards;
+    }
+
+    .hero-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(167, 139, 250, 0.5);
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1.05rem;
+      text-decoration: none;
+      transition: all 0.35s ease;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-icons a:hover {
+      background: rgba(167, 139, 250, 0.2);
+      border-color: rgba(167, 139, 250, 0.9);
+      color: #fff;
+      transform: translateY(-3px);
+    }
+
+    .scroll-down {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 1.5rem;
+      animation: bounce 2s infinite;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      50% {
+        transform: translateX(-50%) translateY(8px);
+      }
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--blue-light);
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 2rem;
+    }
+
+    .divider {
+      width: 3rem;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue-mid), var(--violet));
+      border-radius: 2px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ─── ABOUT ─── */
+    #about p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 680px;
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+
+
+    /* ─── TIMELINE (EXP & EDU) ─── */
+    #experience {
+      background: var(--surface);
+      max-width: 100%;
+    }
+
+    #experience>div {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    #education {
+      background: var(--bg);
+      max-width: 100%;
+    }
+
+    #education>div {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .timeline {
+      position: relative;
+      margin-top: 1rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 2.2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 24px;
+      bottom: -2.5rem;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .timeline-item:last-child::before {
+      display: none;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--violet);
+      z-index: 2;
+    }
+
+    .timeline-content h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-content .inst {
+      font-size: 0.95rem;
+      color: var(--violet);
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-content .period {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ─── RESEARCH ─── */
+    .research-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--violet);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+
+    .research-card:hover {
+      box-shadow: 0 12px 40px rgba(109, 40, 217, 0.12);
+      transform: translateY(-3px);
+    }
+
+    .research-card .journal {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--violet);
+      margin-bottom: 0.6rem;
+    }
+
+    .research-card h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 0.8rem;
+    }
+
+    .research-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+
+
+    .research-card .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.2rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue-mid), var(--violet));
+      color: #fff;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 4px 16px rgba(109, 40, 217, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1.5px solid var(--violet-soft);
+    }
+
+    .btn-outline:hover {
+      background: var(--violet);
+      color: #fff;
+      border-color: var(--violet);
+    }
+
+
+
+    /* ─── PROJECTS ─── */
+    #projects {
+      background: var(--bg);
+      max-width: 100%;
+    }
+
+    #projects>div {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.8rem;
+      transition: box-shadow 0.3s, transform 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      box-shadow: 0 12px 30px rgba(109, 40, 217, 0.08);
+      transform: translateY(-3px);
+    }
+
+    .project-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 0.8rem;
+    }
+
+    .project-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .project-card .links {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      background: linear-gradient(135deg, #0f0a2e 0%, #1a1060 50%, #2d1b8c 100%);
+      max-width: 100%;
+    }
+
+    #contact>div {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    #contact .section-label {
+      color: rgba(167, 139, 250, 0.8);
+    }
+
+    #contact h2 {
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    #contact .divider {
+      background: linear-gradient(90deg, var(--violet-soft), #c084fc);
+      margin-bottom: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.55rem 1.2rem;
+      border-radius: 2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      transition: all 0.25s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .contact-link i {
+      color: var(--violet-soft);
+      font-size: 0.95rem;
+    }
+
+    .contact-link:hover {
+      background: rgba(167, 139, 250, 0.2);
+      border-color: rgba(167, 139, 250, 0.7);
+      transform: translateY(-2px);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #0a0720;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    footer a {
+      color: var(--violet-soft);
+      text-decoration: none;
+    }
+
+    /* ─── NAV BAR ─── */
+    nav.topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s, backdrop-filter 0.4s;
+    }
+
+    nav.topbar.scrolled {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 1px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    nav.topbar .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      transition: color 0.4s;
+    }
+
+    nav.topbar.scrolled .logo {
+      color: var(--blue-deep);
+    }
+
+    nav.topbar .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav.topbar .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.3s;
+    }
+
+    nav.topbar .nav-links a:hover,
+    nav.topbar .nav-links a.active {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    nav.topbar.scrolled .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    nav.topbar.scrolled .nav-links a:hover,
+    nav.topbar.scrolled .nav-links a.active {
+      color: var(--blue-deep);
+      font-weight: 700;
+    }
+
+    @media (max-width: 600px) {
+      nav.topbar .nav-links {
+        gap: 1rem;
+      }
+
+      nav.topbar {
+        padding: 0.8rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP NAV -->
+  <nav class="topbar" id="topbar">
+    <a href="#" class="logo">SW</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <div id="particles-js">
+    <div class="hero-content">
+      <p class="hero-greeting">Hello, I'm</p>
+      <h1 class="hero-name">Sanket Wathore</h1>
+      <p class="hero-role">Postgraduate Student &amp; Aspiring Data Scientist</p>
+      <div class="hero-affiliations">
+        <span class="hero-affiliation">PGDBA · IIM Calcutta · IIT Kharagpur · ISI Kolkata</span>
+        <span class="hero-affiliation">B.Tech EE · IIT Tirupati</span>
+      </div>
+
+
+
+      <div class="hero-icons">
+        <a href="https://www.linkedin.com/in/wathoresanket/" target="_blank" title="LinkedIn"><i
+            class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/wathoresanket" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://orcid.org/0009-0007-6782-0643" target="_blank" title="ORCID"><i class="fab fa-orcid"></i></a>
+        <a href="mailto:wathoresanket@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+
+    <a class="scroll-down" href="#about"><i class="fas fa-chevron-down"></i></a>
+  </div>
+
+  <!-- ═══ ABOUT ═══ -->
+  <section id="about">
+    <p class="section-label">Who I Am</p>
+    <h2>About Me</h2>
+    <div class="divider"></div>
+
+    <p>I'm a postgraduate student passionate about applying machine learning to complex, real-world problems. With a strong background across deep learning, NLP, and quantitative optimization, I focus on building AI systems that are accurate, scalable, and interpretable.</p>
+  </section>
+
+  <!-- ═══ EXPERIENCE ═══ -->
+  <div id="experience">
+    <div>
+      <p class="section-label">Professional Background</p>
+      <h2>Experience</h2>
+      <div class="divider"></div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h4>Software Engineer - AI</h4>
+            <p class="inst">Samasra Soft Inc · Full-time</p>
+            <p class="period"><i class="far fa-calendar-alt"></i> Sep 2024 – Jun 2025 · 10 mos</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ EDUCATION ═══ -->
+  <div id="education">
+    <div>
+      <p class="section-label">Academic Journey</p>
+      <h2>Education</h2>
+      <div class="divider"></div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h4>Post Graduate Diploma in Business Analytics (PGDBA)</h4>
+            <p class="inst">IIM Calcutta · IIT Kharagpur · Indian Statistical Institute, Kolkata</p>
+            <p class="period"><i class="far fa-calendar-alt"></i> Jul 2025 – Present · Joint Program</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h4>B.Tech, Electrical Engineering</h4>
+            <p class="inst">Indian Institute of Technology Tirupati</p>
+            <p class="period"><i class="far fa-calendar-alt"></i> Nov 2020 – May 2024</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ RESEARCH ═══ -->
+  <section id="research">
+    <p class="section-label">Publications</p>
+    <h2>Research</h2>
+    <div class="divider"></div>
+
+    <div class="research-card">
+      <p class="journal"><i class="fas fa-book-open"></i>&nbsp; Pattern Recognition Letters · Elsevier · November 2024
+      </p>
+      <h3>Bilateral Symmetry-based Augmentation Method for Improved Tooth Segmentation in Panoramic X-rays</h3>
+      <p>A novel data augmentation strategy exploiting the inherent bilateral symmetry of panoramic dental X-rays to
+        significantly boost AI-driven tooth segmentation accuracy without additional manual annotation.</p>
+
+      <div class="links">
+        <a href="https://www.sciencedirect.com/science/article/pii/S0167865524003362" target="_blank"
+          class="btn btn-primary">
+          <i class="fas fa-external-link-alt"></i> Read Paper
+        </a>
+        <a href="https://github.com/wathoresanket/bilateralsymmetrybasedaugmentation" target="_blank"
+          class="btn btn-outline">
+          <i class="fab fa-github"></i> GitHub Repo
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PROJECTS ═══ -->
+  <section id="projects">
+    <div>
+      <p class="section-label">Selected Work</p>
+      <h2>Projects</h2>
+      <div class="divider"></div>
+
+      <div class="projects-grid">
+        <div class="project-card">
+          <h3>Project 1</h3>
+          <p>Description of Project 1. Explain what problem it solves and why it is interesting. Replace this with your actual project description.</p>
+          <div class="links">
+            <a href="#" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i> GitHub Repo</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <h3>Project 2</h3>
+          <p>Description of Project 2. Explain what problem it solves and why it is interesting. Replace this with your actual project description.</p>
+          <div class="links">
+            <a href="#" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i> GitHub Repo</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <h3>Project 3</h3>
+          <p>Description of Project 3. Explain what problem it solves and why it is interesting. Replace this with your actual project description.</p>
+          <div class="links">
+            <a href="#" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i> GitHub Repo</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <h3>Project 4</h3>
+          <p>Description of Project 4. Explain what problem it solves and why it is interesting. Replace this with your actual project description.</p>
+          <div class="links">
+            <a href="#" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i> GitHub Repo</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <h3>Project 5</h3>
+          <p>Description of Project 5. Explain what problem it solves and why it is interesting. Replace this with your actual project description.</p>
+          <div class="links">
+            <a href="#" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i> GitHub Repo</a>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <h3>Project 6</h3>
+          <p>Description of Project 6. Explain what problem it solves and why it is interesting. Replace this with your actual project description.</p>
+          <div class="links">
+            <a href="#" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i> GitHub Repo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CONTACT ═══ -->
+  <div id="contact">
+    <div>
+      <p class="section-label">Get In Touch</p>
+      <h2>Contact</h2>
+      <div class="divider"></div>
+
+      <div class="contact-links">
+        <a href="mailto:wathoresanket@gmail.com" class="contact-link">
+          <i class="fas fa-envelope"></i> wathoresanket@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/wathoresanket/" target="_blank" class="contact-link">
+          <i class="fab fa-linkedin-in"></i> LinkedIn
+        </a>
+        <a href="https://github.com/wathoresanket" target="_blank" class="contact-link">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+        <a href="https://orcid.org/0009-0007-6782-0643" target="_blank" class="contact-link">
+          <i class="fab fa-orcid"></i> ORCID
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <p>© 2025 Sanket Wathore · Built with the <a href="https://github.com/nrandecker/particle"
+        target="_blank">particle</a> template</p>
+  </footer>
+
+
+  <script>
+    /* ── Particle config ── */
+    particlesJS('particles-js', {
+      particles: {
+        number: { value: 90, density: { enable: true, value_area: 900 } },
+        color: { value: ['#ffffff', '#e0e7ff', '#c7d2fe', '#f3e8ff', '#a78bfa'] },
+        shape: { type: 'circle' },
+        opacity: {
+          value: 0.85,
+          random: true,
+          anim: { enable: true, speed: 0.6, opacity_min: 0.4, sync: false }
+        },
+        size: {
+          value: 4.5,
+          random: true,
+          anim: { enable: true, speed: 2, size_min: 1.5, sync: false }
+        },
+        line_linked: {
+          enable: true,
+          distance: 140,
+          color: '#ffffff',
+          opacity: 0.45,
+          width: 1.5
+        },
+        move: {
+          enable: true,
+          speed: 1.3,
+          direction: 'none',
+          random: true,
+          straight: false,
+          out_mode: 'out',
+          bounce: false,
+          attract: { enable: true, rotateX: 600, rotateY: 1200 }
+        }
+      },
+      interactivity: {
+        detect_on: 'canvas',
+        events: {
+          onhover: { enable: true, mode: 'grab' },
+          onclick: { enable: true, mode: 'push' },
+          resize: true
+        },
+        modes: {
+          grab: { distance: 160, line_linked: { opacity: 0.55 } },
+          push: { particles_nb: 4 }
+        }
+      },
+      retina_detect: true
+    });
+
+    /* ── Topbar scroll behaviour & Scroll Spy ── */
+    const topbar = document.getElementById('topbar');
+    const targetSections = ['about', 'experience', 'education', 'research', 'projects', 'contact'];
+    const sections = targetSections.map(id => document.getElementById(id));
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      // Topbar background
+      topbar.classList.toggle('scrolled', window.scrollY > 60);
+
+      // Scroll spy - use getBoundingClientRect for reliable results on both sections and divs
+      let current = '';
+      sections.forEach(sec => {
+        if (!sec) return;
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 200) {
+          current = sec.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (current && link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
